@@ -1,0 +1,110 @@
+version: 1
+commands:
+  doctor:
+    summary: Diagnose BrowserOS readiness before webpage testing
+    mcp_tool: local.doctor
+    params:
+      - name: scope
+        type: string
+        required: false
+        description: Optional diagnosis scope
+  health:
+    summary: Check BrowserOS health status
+    mcp_tool: local.health
+    params: []
+  ping:
+    summary: Verify CLI routing and BrowserOS reachability
+    mcp_tool: local.ping
+    params: []
+  call:
+    summary: Call a BrowserOS tool by name
+    mcp_tool: tools.call
+    params:
+      - name: tool
+        type: string
+        required: true
+        description: Target BrowserOS tool name
+      - name: args
+        type: object
+        required: false
+        description: JSON object arguments for the BrowserOS tool
+  tools:
+    summary: Inspect BrowserOS tools for page reading and interaction workflows
+    mcp_tool: tools.list
+    params:
+      - name: subcommand
+        type: string
+        required: true
+        description: Tools subcommand (currently supports 'list')
+  page:
+    summary: Page-level browser operations for webpage testing, including resilient page reading
+    mcp_tool: browser.page
+    params:
+      - name: op
+        type: string
+        required: true
+        description: Page operation name (recommend starting with read)
+      - name: target
+        type: string
+        required: false
+        description: Target page selector or identifier
+  tab:
+    summary: Tab lifecycle and focus operations
+    mcp_tool: browser.tab
+    params:
+      - name: op
+        type: string
+        required: true
+        description: Tab operation name
+      - name: tab_id
+        type: string
+        required: false
+        description: Tab identifier
+  window:
+    summary: Browser window management operations
+    mcp_tool: browser.window
+    params:
+      - name: op
+        type: string
+        required: true
+        description: Window operation name
+      - name: window_id
+        type: string
+        required: false
+        description: Window identifier
+  action:
+    summary: Generic browser action execution
+    mcp_tool: browser.action
+    params:
+      - name: op
+        type: string
+        required: true
+        description: Action operation name
+      - name: payload
+        type: object
+        required: false
+        description: Action payload
+  history:
+    summary: Browser history query and maintenance operations
+    mcp_tool: browser.history
+    params:
+      - name: op
+        type: string
+        required: true
+        description: History operation name
+      - name: query
+        type: string
+        required: false
+        description: Search query for history entries
+  bookmark:
+    summary: Bookmark query and management operations
+    mcp_tool: browser.bookmark
+    params:
+      - name: op
+        type: string
+        required: true
+        description: Bookmark operation name
+      - name: url
+        type: string
+        required: false
+        description: URL associated with bookmark operation
