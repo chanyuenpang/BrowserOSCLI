@@ -74,7 +74,7 @@ def test_help_exposes_registry_declared_common_args() -> None:
 
     assert "--scope" in doctor_help
     assert "--op" in page_help and "--target" in page_help
-    assert "list, navigate, read" in page_help
+    assert "{list,navigate,read}" in page_help or "list, navigate, read" in page_help
     assert "--op" in tab_help and "--tab-id" in tab_help
     assert "--op" in window_help and "--window-id" in window_help
     assert "--op" in action_help and "--payload" in action_help and "--selector" in action_help

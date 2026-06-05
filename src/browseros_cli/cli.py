@@ -72,7 +72,13 @@ def _build_parser() -> argparse.ArgumentParser:
         elif cmd.name == "ping":
             sub.set_defaults(handler=handle_ping)
         elif cmd.name == "page":
-            sub.add_argument("--op", type=str, default=None, help="Page operation name (for example: read, list, navigate). Use 'read' first for webpage testing and observation")
+            sub.add_argument(
+                "--op",
+                type=str,
+                choices=["list", "navigate", "read"],
+                default=None,
+                help="Page operation name. Use 'read' first for webpage testing and observation",
+            )
             sub.add_argument("--target", type=str, default=None, help="Target page selector, URL, or page identifier")
             sub.set_defaults(handler=handle_page)
         elif cmd.name == "tab":
