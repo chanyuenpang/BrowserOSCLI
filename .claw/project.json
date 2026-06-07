@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "BrowserOSCLI",
+  "displayName": "BrowserOSCLI",
+  "aliases": [],
+  "description": "",
+  "createdAt": "2026-06-05T12:55:13.176Z",
+  "updatedAt": "2026-06-05T12:55:13.176Z",
+  "settings": {
+    "id": "BrowserOSCLI",
+    "rootPath": "/home/yankeeting/.openclaw/projects/BrowserOSCLI",
+    "gitnexus": {
+      "enabled": true
+    },
+    "memoryStore": {
+      "path": "/home/yankeeting/.openclaw/.projects/BrowserOSCLI/memory.sqlite"
+    },
+    "registeredAt": "2026-05-22T05:06:26.147Z",
+    "updatedAt": "2026-06-05T08:52:13.971Z",
+    "sessionLastTasks": {},
+    "name": "BrowserOSCLI",
+    "contextPaths": [],
+    "memory": {
+      "externalDocPaths": []
+    },
+    "truthSource": {
+      "enabled": true,
+      "visibility": "visible",
+      "truthVisible": true,
+      "mode": "internal",
+      "autoAdr": true,
+      "adrThreshold": "high",
+      "excludedAgents": [],
+      "maxReportAge": 86400,
+      "truthDoc": {
+        "enabled": true
+      }
+    },
+    "agent": {
+      "files": [],
+      "skills": [],
+      "commands": [],
+      "mcpServers": {}
+    }
+  },
+  "gitnexus": {
+    "repoId": "BrowserOSCLI",
+    "indexed": false
+  },
+  "memory": {
+    "driver": "sqlite",
+    "path": ".claw/memory.sqlite"
+  },
+  "state": {}
+}
